@@ -1,50 +1,253 @@
 
 <!DOCTYPE html>
 <html lang="zh-TW">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TipsyM'5</title>
+
+    <title>TipsyM'5 | Official Website</title>
+
     <style>
+
+        /* 全站基本設定 */
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            background-color: #151515;
-            color: #ffffff;
-            font-family: Arial, sans-serif;
-            text-align: center;
             margin: 0;
-            padding: 100px 20px;
+            background-color: #000000;
+            color: #ffffff;
+            font-family: Arial, "Microsoft JhengHei", sans-serif;
         }
 
-        h1 {
-            font-size: 60px;
-            letter-spacing: 8px;
+        /* 頂部導覽列 */
+
+        header {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 86px;
+            padding: 20px;
         }
 
-        p {
-            color: #aaaaaa;
-            letter-spacing: 3px;
+        .logo {
+            position: absolute;
+            left: 20px;
+            width: 100px;
         }
 
-        a {
-            display: inline-block;
-            margin-top: 30px;
-            padding: 12px 30px;
-            border: 1px solid #ffffff;
-            color: white;
+        .logo img {
+            display: block;
+            width: 100%;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 48px;
+        }
+
+        nav a {
+            color: #ffffff;
             text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            transition: opacity 0.3s ease;
         }
 
-        a:hover {
-            background: white;
-            color: black;
+        nav a:hover {
+            opacity: 0.6;
         }
+
+        nav a.active {
+            text-decoration: underline;
+        }
+
+        /* 首頁主要內容 */
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            width: 100%;
+            max-width: 1440px;
+            margin: 0 auto;
+        }
+
+        /* 左側品牌介紹 */
+
+        .hero-text {
+            text-align: center;
+            padding: 30px;
+            transform: translateY(-20px);
+        }
+
+        .hero-text h1 {
+            font-size: clamp(40px, 5.3vw, 76px);
+            font-weight: 400;
+            letter-spacing: 1px;
+            margin: 0 0 20px;
+        }
+
+        .hero-text p {
+            font-family: "Noto Serif TC", "PMingLiU", serif;
+            font-size: 17px;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        /* 右側主視覺圖片 */
+
+        .hero-image {
+            display: flex;
+            justify-content: flex-start;
+        }
+
+        .hero-image img {
+            display: block;
+            width: 82%;
+            aspect-ratio: 465 / 477;
+            object-fit: cover;
+        }
+
+        /* 網站頁尾 */
+
+        footer {
+            text-align: center;
+            padding: 65px 20px 25px;
+            font-family: "PMingLiU", serif;
+            font-size: 13px;
+        }
+
+        .footer-logo {
+            width: 85px;
+            margin-bottom: 22px;
+        }
+
+        footer p {
+            margin: 10px 0;
+        }
+
+        /* 手機版響應式排版 */
+
+        @media (max-width: 768px) {
+
+            header {
+                height: auto;
+                flex-direction: column;
+                gap: 25px;
+                padding: 25px 15px;
+            }
+
+            .logo {
+                position: static;
+                width: 110px;
+            }
+
+            nav {
+                gap: 28px;
+            }
+
+            nav a {
+                font-size: 13px;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-text {
+                transform: none;
+                padding: 55px 15px;
+            }
+
+            .hero-text h1 {
+                font-size: 46px;
+            }
+
+            .hero-text p {
+                font-size: 14px;
+            }
+
+            .hero-image {
+                justify-content: center;
+            }
+
+            .hero-image img {
+                width: 90%;
+            }
+
+            footer {
+                padding-top: 50px;
+            }
+
+        }
+
     </style>
+
 </head>
+
 <body>
 
-    <h1>TipsyM'5</h1>
-    <p>Relax. Drink. Stay awhile.</p>
-    <a href="#menu">EXPLORE MENU</a>
+    <!-- 頂部導覽列 -->
+
+    <header>
+
+        <a href="index.html" class="logo">
+            <img src="images/logo.png" alt="TipsyM'5">
+        </a>
+
+        <nav>
+            <a href="index.html" class="active">HOME</a>
+            <a href="bar.html">BAR</a>
+            <a href="staff.html">STAFF</a>
+            <a href="menu.html">MENU</a>
+        </nav>
+
+    </header>
+
+    <!-- 首頁主要內容 -->
+
+    <main class="hero">
+
+        <section class="hero-text">
+
+            <h1>TIPSYM'5</h1>
+
+            <p>
+                TipsyM'5 — 在微醺與清醒之間，<br>
+                享受五杯酒的純粹，感受屬於夜晚的獨特魅力。
+            </p>
+
+        </section>
+
+        <section class="hero-image">
+
+            <img src="images/home.png" alt="TipsyM'5 酒吧環境">
+
+        </section>
+
+    </main>
+
+    <!-- 網站頁尾 -->
+
+    <footer>
+
+        <img class="footer-logo"
+             src="images/logo.png"
+             alt="TipsyM'5">
+
+        <p>鳳凰 沙都 - 9區 60號</p>
+
+        <p>© 2026 TipsyM'5.</p>
+
+    </footer>
 
 </body>
+
 </html>
